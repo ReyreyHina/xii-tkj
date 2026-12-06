@@ -1,0 +1,3517 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XII TKJ — Portal & Yearbook SMK Al-Hidayah Lestari</title>
+  <link rel="icon" type="image/png" href="foto/logo-sekolah.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ================= TEMA WARNA & REALISTIC LIQUID GLASS TOKENS ================= */
+    :root {
+      --primary: #171a4a;
+      --primary-contrast: #ffffff;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.18);
+      --accent-border: rgba(37, 99, 235, 0.38);
+      --bg: #d4e1f4;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --dot-color: #94a3b8;
+
+      /* Material Liquid Glass Realistis (Light Mode) */
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.36), rgba(186, 208, 240, 0.18));
+      --glass-bg-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(176, 202, 238, 0.32));
+      --glass-name-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.44), rgba(176, 202, 238, 0.22));
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-edge-bottom: rgba(15, 23, 42, 0.18);
+      --glass-highlight:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 8px rgba(30, 58, 138, 0.16),
+        inset 0 0 16px rgba(255, 255, 255, 0.32);
+      --glass-shadow:
+        0 16px 36px -8px rgba(15, 23, 42, 0.20),
+        0 4px 12px -2px rgba(37, 99, 235, 0.12);
+      --dock-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(186, 208, 240, 0.28));
+      --dock-lens: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(203, 224, 252, 0.56));
+    }
+
+    [data-theme="dark"] {
+      --primary: #3b82f6;
+      --primary-contrast: #ffffff;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.20);
+      --accent-border: rgba(96, 165, 250, 0.42);
+      --bg: #050911;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --dot-color: #1e293b;
+
+      /* Material Liquid Glass Realistis (Dark Mode) */
+      --glass-bg: linear-gradient(145deg, rgba(30, 41, 59, 0.50), rgba(15, 23, 42, 0.24));
+      --glass-bg-strong: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.42));
+      --glass-name-bg: linear-gradient(145deg, rgba(30, 41, 59, 0.56), rgba(15, 23, 42, 0.24));
+      --glass-border: rgba(255, 255, 255, 0.26);
+      --glass-edge-bottom: rgba(0, 0, 0, 0.58);
+      --glass-highlight:
+        inset 0 2px 3px rgba(255, 255, 255, 0.32),
+        inset 0 -3px 8px rgba(59, 130, 246, 0.18),
+        inset 0 0 16px rgba(255, 255, 255, 0.06);
+      --glass-shadow:
+        0 18px 42px -8px rgba(0, 0, 0, 0.78),
+        0 4px 16px -2px rgba(59, 130, 246, 0.16);
+      --dock-bg: linear-gradient(145deg, rgba(23, 32, 54, 0.64), rgba(15, 23, 42, 0.38));
+      --dock-lens: linear-gradient(145deg, rgba(59, 130, 246, 0.52), rgba(96, 165, 250, 0.28));
+    }
+
+    /* MODE PERFORMA RINGAN (LITE MODE 60FPS) */
+    [data-perf="lite"] * {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    [data-perf="lite"] .orb {
+      animation: none !important;
+      opacity: 0.45;
+    }
+
+    [data-perf="lite"] .scroll-reveal {
+      filter: none !important;
+    }
+
+    [data-perf="lite"][data-theme="light"] {
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-bg-strong: rgba(255, 255, 255, 0.94);
+      --glass-name-bg: rgba(255, 255, 255, 0.92);
+      --dock-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    [data-perf="lite"][data-theme="dark"] {
+      --glass-bg: rgba(15, 23, 42, 0.88);
+      --glass-bg-strong: rgba(30, 41, 59, 0.94);
+      --glass-name-bg: rgba(15, 23, 42, 0.92);
+      --dock-bg: rgba(15, 23, 42, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      padding-bottom: 120px;
+      position: relative;
+    }
+
+    /* ================= AMBIENT LIQUID ORBS & GRID BACKGROUND ================= */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.85;
+      animation: floatOrb 13s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.48), transparent 70%);
+      top: -60px;
+      left: -40px;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.42), transparent 70%);
+      top: 28%;
+      right: -80px;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.38), transparent 70%);
+      bottom: -60px;
+      left: 20%;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.08); }
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      opacity: 0.45;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ================= CINEMATIC INTRO SPLASH ================= */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, #1e40af, #090d1f 75%);
+      color: #fff;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    #intro-splash.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-glow-ring {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.32), transparent 70%);
+      filter: blur(40px);
+      animation: splashGlowPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes splashGlowPulse {
+      from { transform: scale(0.9); opacity: 0.6; }
+      to { transform: scale(1.15); opacity: 1; }
+    }
+
+    .splash-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      opacity: 0;
+      transform: scale(0.92) translateY(24px);
+      filter: blur(8px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.75s ease;
+      pointer-events: none;
+    }
+
+    .splash-stage.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+
+    .splash-stage.exit {
+      opacity: 0;
+      transform: scale(1.08) translateY(-22px);
+      filter: blur(10px);
+    }
+
+    .splash-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 12px;
+    }
+
+    .splash-school-main {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 6.8vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #ffffff 20%, #93c5fd 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .splash-outline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(3.4rem, 11vw, 7.6rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.78);
+      line-height: 0.95;
+    }
+
+    .splash-solid {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.1rem, 6.2vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fff;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .splash-sub {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+    }
+
+    /* ================= SISTEM SCROLL ANIMATION ================= */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(44px) scale(0.96);
+      filter: blur(4px);
+      transition:
+        opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.78s ease;
+      will-change: transform, opacity;
+    }
+
+    .scroll-reveal.from-left {
+      transform: translateX(-48px) scale(0.96);
+    }
+
+    .scroll-reveal.from-right {
+      transform: translateX(48px) scale(0.96);
+    }
+
+    .scroll-reveal.zoom-hero {
+      transform: translateY(36px) scale(0.88);
+    }
+
+    .scroll-reveal.in-view {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+      filter: blur(0);
+    }
+
+    /* ================= DYNAMIC ISLAND STATUS PILL (GAYA iOS) ================= */
+    .dynamic-island-wrap {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 0 24px;
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .dynamic-island {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(220%);
+      -webkit-backdrop-filter: blur(22px) saturate(220%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1.2, 0.36, 1), border-color 0.2s;
+    }
+
+    .dynamic-island:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+    }
+
+    .dynamic-island:active {
+      transform: scale(0.96);
+    }
+
+    .island-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
+    }
+
+    .island-pulse.out-dot {
+      background: #ef4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.24);
+    }
+
+    .island-pulse.auto-on {
+      background: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.28);
+      animation: pulseRing 1.4s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45); }
+      70% { box-shadow: 0 0 0 7px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+
+    .island-counter {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .island-action {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ================= HEADER & LOGO SEKOLAH ================= */
+    header {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-school {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      padding: 8px 16px 8px 10px;
+      border-radius: 20px;
+    }
+
+    .school-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .school-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .school-logo-fallback {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .school-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .school-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .school-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .badge-class {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 9px 18px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* ================= SECTION 1: SHOWCASE UTAMA (DUAL PHOTO LOOP 1-2-1 + OVERHEAD TITLE) ================= */
+    #showcase {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6px 24px 44px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 260px;
+      align-items: center;
+      justify-items: center;
+      position: relative;
+      gap: 20px;
+    }
+
+    .meta-left {
+      width: 100%;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .school-info-glass,
+    .info-mini-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 20px;
+      padding: 14px 16px;
+      transition: transform 0.25s ease;
+    }
+
+    .info-mini-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .meta-left .label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .meta-left h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .meta-left p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .info-mini-card .mini-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .info-mini-card .mini-val {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Tengah: Title Game di Atas Kepala + Dual Photo + Kapsul Nama di Bawah */
+    .hero-stage {
+      width: 100%;
+      max-width: 100%;
+      position: relative;
+      height: 565px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 112px;
+      margin: 0 auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+    }
+
+    /* GAME-STYLE OVERHEAD TITLE DI ATAS KEPALA KARAKTER */
+    .overhead-game-title {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+      animation: overheadFloat 3.2s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes overheadFloat {
+      from { transform: translateX(-50%) translateY(0px); }
+      to { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    .game-title-plate {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(220%);
+      -webkit-backdrop-filter: blur(22px) saturate(220%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      white-space: nowrap;
+    }
+
+    .game-lv-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .game-lv-badge.out-badge {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+    }
+
+    .game-role-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .game-title-pointer {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      border-radius: 2px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+      opacity: 0.85;
+    }
+
+    .game-title-pointer.out-pointer {
+      background: #ef4444;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+    }
+
+    /* Dual-Photo Switcher Pill di Bawah Kapsul Nama */
+    .photo-mode-bar {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      z-index: 7;
+      white-space: nowrap;
+    }
+
+    .photo-mode-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .photo-mode-pill.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+    }
+
+    /* Layer Nama Lurus Rata Tengah di Bawah Karakter */
+    .big-name-layer {
+      position: absolute;
+      bottom: 48px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 8px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 5;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .name-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .glass-word-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: var(--glass-name-bg);
+      backdrop-filter: blur(22px) saturate(220%);
+      -webkit-backdrop-filter: blur(22px) saturate(220%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      white-space: nowrap;
+      font-size: clamp(1.15rem, 2.35vw, 1.95rem);
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .glass-word-pill .word-accent {
+      color: var(--accent);
+    }
+
+    .glass-word-pill.is-out .word-accent {
+      color: #ef4444;
+    }
+
+    .glass-word-pill .word-main {
+      color: var(--text-main);
+    }
+
+    /* Foto Profil Ganda (Foto 1 <-> Foto 2 Loop 3 Detik) */
+    .portrait-wrap {
+      position: relative;
+      z-index: 3;
+      height: 380px;
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 0 auto;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      will-change: transform;
+    }
+
+    .portrait-wrap img {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 30px rgba(15, 23, 42, 0.24));
+      border-radius: 16px;
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.3s ease;
+    }
+
+    /* Foto 1 (Sekolah) & Foto 2 (Bebas) Crossfade */
+    .portrait-wrap img.photo-primary {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+      z-index: 2;
+    }
+
+    .portrait-wrap img.photo-secondary {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.95);
+      z-index: 3;
+    }
+
+    .portrait-wrap.show-alt img.photo-primary {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.95);
+    }
+
+    .portrait-wrap.show-alt img.photo-secondary {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .portrait-wrap.is-out img {
+      filter: grayscale(85%) drop-shadow(0 16px 24px rgba(15, 23, 42, 0.20));
+    }
+
+    /* Animasi Transisi Ganti Siswa */
+    .slide-out-left .overhead-game-title { transform: translateX(-50%) translateY(-10px) scale(0.92); opacity: 0; }
+    .slide-out-left .big-name-layer { transform: translateY(14px) scale(0.95); opacity: 0; }
+    .slide-out-left .portrait-wrap { transform: translateY(20px) scale(0.94); opacity: 0; }
+
+    /* Kanan: Sosmed, Acak & Share */
+    .meta-right {
+      width: 100%;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .class-status-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 20px;
+      padding: 14px 18px;
+      text-align: right;
+      width: 100%;
+    }
+
+    .class-status-card.is-out {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: linear-gradient(145deg, rgba(254, 226, 226, 0.45), rgba(252, 165, 165, 0.20));
+    }
+
+    [data-theme="dark"] .class-status-card.is-out {
+      background: linear-gradient(145deg, rgba(127, 29, 29, 0.45), rgba(69, 10, 10, 0.28));
+    }
+
+    .class-status-card .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .class-status-card.is-out .tag {
+      color: #ef4444;
+    }
+
+    .class-status-card .status-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .class-status-card.is-out .status-val {
+      color: #dc2626;
+    }
+
+    [data-theme="dark"] .class-status-card.is-out .status-val {
+      color: #f87171;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .social-btn, .share-btn, .random-btn {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      padding: 8px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    .social-btn:hover, .share-btn:hover, .random-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-btn:active, .share-btn:active, .random-btn:active {
+      transform: scale(0.94);
+    }
+
+    .action-row-right {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .share-btn.copied {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.78));
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-arrows {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .arrow-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .arrow-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ================= LAYOUT UMUM SECTION ================= */
+    .section-block {
+      max-width: 1160px;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      padding: 14px 22px;
+      border-radius: 22px;
+    }
+
+    .section-header h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      color: var(--text-main);
+    }
+
+    .section-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ================= WIDGET COUNTDOWN UKK & KELULUSAN ================= */
+    .countdown-banner {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 26px;
+      padding: 24px 28px;
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cd-info .cd-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-highlight);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .cd-info h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .cd-info p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .cd-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .cd-box {
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-highlight);
+      border-radius: 20px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .cd-unit {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ================= QUOTES & DETAIL SISWA ================= */
+    .quote-box {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 26px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .quote-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      object-fit: cover;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      flex-shrink: 0;
+    }
+
+    .quote-content blockquote {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .quote-content .quote-author {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .quote-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .q-tag {
+      font-size: 0.75rem;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-highlight);
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* ================= SEARCH, FILTER & VIEW TOGGLE ================= */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      padding: 11px 18px;
+      border-radius: 16px;
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      min-width: 260px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 9px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .members-container.carousel-mode {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 10px 4px 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .members-container.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+    }
+
+    .member-card {
+      flex: 0 0 175px;
+      scroll-snap-align: center;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 22px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, opacity 0.45s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--accent);
+    }
+
+    .member-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-4px);
+    }
+
+    .member-card.out-card {
+      opacity: 0.78;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .member-card.out-card img {
+      filter: grayscale(85%);
+    }
+
+    .member-card img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 15px;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+    }
+
+    .member-card .card-num {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    .member-card.out-card .card-num {
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .member-card .card-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-card .card-spec {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ================= BAGAN STRUKTUR ORGANISASI & GURU ================= */
+    .org-chart {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 26px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .org-title {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-highlight);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .org-chart-header {
+      text-align: center;
+    }
+
+    .org-tier {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .org-tier:last-child {
+      margin-bottom: 0;
+    }
+
+    .org-node {
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 18px;
+      padding: 13px 20px;
+      min-width: 200px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .org-node.clickable {
+      cursor: pointer;
+    }
+
+    .org-node.clickable:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .org-node.top-node {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .org-role {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .org-person {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .org-person.empty-slot {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .teacher-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .teacher-card img {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      flex-shrink: 0;
+    }
+
+    .teacher-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .teacher-card h4 {
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .teacher-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    /* ================= JADWAL HARI INI OTOMATIS & PIKET LAB ================= */
+    .today-banner {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .today-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .today-summary-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .schedule-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .day-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 20px;
+      padding: 18px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .day-card.today-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-3px);
+    }
+
+    .day-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-card h4 {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .today-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .day-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-card li {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .day-card li span {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* ================= GALERI MOMEN & KENANGAN ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .moment-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .moment-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .moment-media {
+      position: relative;
+      height: 175px;
+      background: linear-gradient(135deg, #171a4a, #2563eb);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .moment-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .moment-card:hover .moment-media img {
+      transform: scale(1.06);
+    }
+
+    .moment-fallback {
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+
+    .moment-body {
+      padding: 16px;
+    }
+
+    .moment-date {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .moment-body h4 {
+      font-size: 0.96rem;
+      margin: 2px 0 6px;
+      color: var(--text-main);
+    }
+
+    .moment-body p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ================= LIGHTBOX MODAL GALERI ================= */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.72);
+      backdrop-filter: blur(12px);
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(210%);
+      -webkit-backdrop-filter: blur(24px) saturate(210%);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), var(--glass-highlight);
+      border-radius: 26px;
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lightbox-img-box {
+      width: 100%;
+      max-height: 420px;
+      background: linear-gradient(135deg, #171a4a, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lightbox-img-box img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: contain;
+      background: #0f172a;
+    }
+
+    .lightbox-fallback {
+      padding: 60px 24px;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .lightbox-details {
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .lightbox-details h3 {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin: 4px 0 6px;
+    }
+
+    .lightbox-details p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .close-lightbox {
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-border);
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .close-lightbox:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ================= EFEK KONFETI HALUS ================= */
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9998;
+      animation: confettiFall 1.1s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(360deg); opacity: 0; }
+    }
+
+    /* ================= INTERACTIVE SLIDING LIQUID GLASS DOCK ================= */
+    .floating-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dock-bg);
+      backdrop-filter: blur(24px) saturate(220%);
+      -webkit-backdrop-filter: blur(24px) saturate(220%);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      padding: 7px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      z-index: 100;
+      max-width: 96vw;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .dock-nav-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      touch-action: none;
+    }
+
+    .liquid-dock-lens {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--dock-lens);
+      border: 1.5px solid var(--glass-border);
+      border-bottom-color: var(--glass-edge-bottom);
+      box-shadow:
+        0 4px 14px rgba(37, 99, 235, 0.24),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.36s cubic-bezier(0.22, 1.15, 0.36, 1), width 0.36s cubic-bezier(0.22, 1.15, 0.36, 1);
+      will-change: transform, width;
+    }
+
+    .liquid-dock-lens.dragging {
+      transition: none;
+      filter: brightness(1.08);
+    }
+
+    .dock-btn {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.25s ease, transform 0.2s ease;
+      text-decoration: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dock-btn:hover, .dock-btn.active {
+      color: var(--accent);
+    }
+
+    .dock-btn.control-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--glass-border);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
+
+    /* ================= UI KAPSUL KONTROL KHUSUS HP ================= */
+    .mobile-quick-dock {
+      display: none;
+    }
+
+    /* ================= RESPONSIVE HP ================= */
+    @media (max-width: 900px) {
+      .dynamic-island-wrap {
+        margin-top: 56px;
+        padding: 0 12px;
+      }
+      .dynamic-island {
+        font-size: 0.69rem;
+        padding: 6px 11px;
+        gap: 6px;
+        max-width: 100%;
+      }
+      #island-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 170px;
+      }
+
+      header {
+        padding: 12px 16px 14px;
+      }
+
+      #showcase {
+        width: 100%;
+        padding: 6px 16px 40px;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        text-align: center;
+      }
+      .meta-left {
+        order: 2;
+        width: 100%;
+        align-items: center;
+      }
+      .hero-stage {
+        order: 1;
+        width: 100%;
+        height: 440px;
+        padding-bottom: 92px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .overhead-game-title {
+        top: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .game-title-plate { padding: 5px 12px; gap: 6px; }
+      .game-lv-badge { font-size: 0.65rem; padding: 2px 8px; }
+      .game-role-title { font-size: 0.7rem; }
+      .portrait-wrap {
+        height: 280px;
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .big-name-layer {
+        bottom: 42px;
+        left: 0;
+        right: 0;
+        padding: 0;
+        justify-content: center;
+      }
+      .glass-word-pill {
+        padding: 8px 18px;
+        gap: 6px;
+        font-size: clamp(0.86rem, 3.8vw, 1.25rem);
+      }
+      .photo-mode-pill {
+        font-size: 0.64rem;
+        padding: 4px 10px;
+      }
+      .meta-right {
+        order: 3;
+        width: 100%;
+        align-items: center;
+      }
+      .class-status-card { text-align: center; }
+      .social-links, .action-row-right { justify-content: center; }
+      .nav-arrows { display: none; }
+      .quote-box { flex-direction: column; text-align: center; }
+      .quote-tags { justify-content: center; }
+      .countdown-banner { grid-template-columns: 1fr; text-align: center; }
+
+      .floating-dock {
+        width: calc(100vw - 24px);
+        max-width: 430px;
+        padding: 5px 6px;
+        justify-content: center;
+      }
+
+      .dock-nav-group {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+      }
+
+      .dock-nav-group .dock-btn {
+        font-size: 0.71rem;
+        padding: 8px 8px;
+        flex: 1;
+        text-align: center;
+      }
+
+      .floating-dock .dock-divider,
+      .floating-dock #auto-btn,
+      .floating-dock #theme-btn,
+      .floating-dock #perf-btn {
+        display: none;
+      }
+
+      .mobile-quick-dock {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 4px 6px;
+        border-radius: 999px;
+        background: var(--dock-bg);
+        backdrop-filter: blur(22px) saturate(210%);
+        -webkit-backdrop-filter: blur(22px) saturate(210%);
+        border: 1.5px solid var(--glass-border);
+        border-bottom-color: var(--glass-edge-bottom);
+        box-shadow: var(--glass-shadow), var(--glass-highlight);
+      }
+
+      .mq-btn {
+        width: 31px;
+        height: 31px;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        color: var(--text-main);
+        font-size: 0.84rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s cubic-bezier(0.22, 1.2, 0.36, 1);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .mq-btn:active {
+        transform: scale(0.88);
+      }
+
+      .mq-btn.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LAYAR INTRO PEMBUKA BERURUTAN (SMK AL-HIDAYAH LESTARI -> XII TKJ) -->
+  <div id="intro-splash">
+    <div class="splash-glow-ring"></div>
+
+    <!-- Tahap 1: Nama Sekolah -->
+    <div class="splash-stage active" id="splash-stage-1">
+      <div class="splash-kicker">Portal &amp; Yearbook Resmi</div>
+      <div class="splash-school-main">SMK AL-HIDAYAH LESTARI</div>
+    </div>
+
+    <!-- Tahap 2: Jurusan & Kelas -->
+    <div class="splash-stage" id="splash-stage-2">
+      <div class="splash-outline">XII TKJ</div>
+      <div class="splash-solid">TEKNIK KOMPUTER &amp; JARINGAN</div>
+      <div class="splash-sub" id="splash-sub-count">Angkatan 2027 / 2028 • 28 Siswa</div>
+    </div>
+  </div>
+
+  <!-- LATAR BELAKANG CAHAYA CAIR & GRID -->
+  <div class="ambient-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- DYNAMIC ISLAND STATUS PILL (GAYA iOS) -->
+  <div class="dynamic-island-wrap scroll-reveal">
+    <div class="dynamic-island" id="dynamic-island" onclick="randomStudent()" title="Klik untuk acak profil siswa">
+      <span class="island-pulse" id="island-pulse"></span>
+      <span id="island-text">Absen 01 • ABDUL WAFI SALIM</span>
+      <span class="island-counter" id="island-counter">1/28</span>
+      <span class="island-action">🎲 Acak</span>
+    </div>
+  </div>
+
+  <!-- HEADER DENGAN LOGO SEKOLAH -->
+  <header class="scroll-reveal">
+    <div class="brand-school">
+      <div class="school-logo-box">
+        <img src="foto/logo-sekolah.png" alt="Logo SMK Al-Hidayah Lestari" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="school-logo-fallback" style="display:none;">AHL</span>
+      </div>
+      <div class="school-title-wrap">
+        <span class="school-name">SMK Al-Hidayah Lestari</span>
+        <span class="school-sub">Kompetensi Keahlian Teknik Komputer &amp; Jaringan</span>
+      </div>
+    </div>
+    <span class="badge-class" id="header-badge">XII TKJ • 28 SISWA (26 AKTIF)</span>
+  </header>
+
+  <!-- 2. SHOWCASE UTAMA PROFIL SISWA (DUAL PHOTO LOOP: 1 -> 2 -> 1 -> 2) -->
+  <main id="showcase">
+    <div class="meta-left scroll-reveal from-left">
+      <div class="school-info-glass">
+        <div class="label">XII Teknik Komputer &amp; Jaringan</div>
+        <h3>SMK Al-Hidayah Lestari</h3>
+        <p>Angkatan 2027 / 2028</p>
+      </div>
+      <div class="info-mini-card">
+        <div class="mini-title">Core Memory / Julukan</div>
+        <div class="mini-val" id="core-memory-display">-</div>
+      </div>
+      <div class="info-mini-card">
+        <div class="mini-title">Rencana Setelah Lulus / Keterangan</div>
+        <div class="mini-val" id="future-plan-display">-</div>
+      </div>
+    </div>
+
+    <!-- Tengah: Title Game di Atas Kepala + Dual Photo + Kapsul Nama + Sakelar Foto -->
+    <div class="hero-stage scroll-reveal zoom-hero" id="hero-stage" onclick="handleStageClick(event)">
+      <div class="overhead-game-title" id="overhead-game-title">
+        <div class="game-title-plate">
+          <span class="game-lv-badge" id="absen-display">NO. 01</span>
+          <span class="game-role-title" id="role-display">Anggota Kelas • Networking &amp; TKJ</span>
+        </div>
+        <div class="game-title-pointer" id="game-title-pointer"></div>
+      </div>
+
+      <div class="portrait-wrap" id="portrait-wrap">
+        <img id="hero-photo-1" class="photo-primary" src="" alt="Foto Sekolah" />
+        <img id="hero-photo-2" class="photo-secondary" src="" alt="Foto Bebas" />
+      </div>
+      <div class="big-name-layer" id="big-name-layer"></div>
+
+      <!-- Sakelar Foto 1 (Sekolah) & Foto 2 (Bebas) -->
+      <div class="photo-mode-bar" onclick="event.stopPropagation()">
+        <button type="button" class="photo-mode-pill active" id="pill-photo-1" onclick="manualPhotoSwitch(1)">🏫 Foto Sekolah</button>
+        <button type="button" class="photo-mode-pill" id="pill-photo-2" onclick="manualPhotoSwitch(2)">😎 Foto Bebas</button>
+      </div>
+    </div>
+
+    <!-- Kanan: Status Kelas, Sosmed, Acak & Share Link -->
+    <div class="meta-right scroll-reveal from-right">
+      <div class="class-status-card" id="class-status-card">
+        <div class="tag" id="status-tag">Status Akademik</div>
+        <div class="status-val" id="status-val">Siswa Aktif • XII TKJ</div>
+      </div>
+      <div class="social-links" id="social-links"></div>
+      <div class="action-row-right">
+        <button class="random-btn" onclick="randomStudent()">🎲 Acak</button>
+        <button class="share-btn" id="share-btn" onclick="copyProfileLink(event)">🔗 Salin Link</button>
+      </div>
+      <div class="nav-arrows">
+        <button class="arrow-btn" onclick="prevStudent()" title="Sebelumnya (Panah Kiri)">←</button>
+        <button class="arrow-btn" onclick="nextStudent()" title="Berikutnya (Panah Kanan)">→</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. WIDGET HITUNG MUNDUR UKK & KELULUSAN + QUOTES + ANGGOTA -->
+  <section class="section-block" id="directory">
+    <div class="countdown-banner scroll-reveal">
+      <div class="cd-info">
+        <span class="cd-badge">⏳ Road to Graduation 2028</span>
+        <h3>Menuju Uji Kompetensi Keahlian (UKK) &amp; Kelulusan</h3>
+        <p>Perjalanan bersama XII TKJ SMK Al-Hidayah Lestari menuju garis finis masa putih abu-abu.</p>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Progres Perjalanan SMK (2025 – 2028)</span>
+            <span id="smk-progress-text">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="smk-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cd-boxes">
+        <div class="cd-box">
+          <div class="cd-num" id="cd-days">000</div>
+          <div class="cd-unit">Hari</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cd-hours">00</div>
+          <div class="cd-unit">Jam</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cd-mins">00</div>
+          <div class="cd-unit">Menit</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-box scroll-reveal">
+      <img class="quote-avatar" id="quote-avatar" src="" alt="Avatar" />
+      <div class="quote-content">
+        <blockquote id="quote-text">"..."</blockquote>
+        <div class="quote-author" id="quote-author">Nama Siswa — Jabatan</div>
+        <div class="quote-tags" id="quote-tags"></div>
+      </div>
+    </div>
+
+    <div class="section-header scroll-reveal">
+      <div class="section-title-glass">
+        <h2>Anggota &amp; Pengurus XII TKJ (28 Siswa)</h2>
+        <p>26 siswa aktif &amp; 2 mantan anggota kelas (No. 13 &amp; No. 25)</p>
+      </div>
+      <button class="filter-btn active" id="view-toggle-btn" onclick="toggleViewMode()">⊞ Tampilan Grid Semua</button>
+    </div>
+
+    <div class="toolbar scroll-reveal">
+      <input type="text" id="search-input" class="search-input" placeholder="Cari nama atau no. absen (01–28)..." oninput="applyFilters()" />
+      <div class="filter-group" id="filter-group">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">Semua (28)</button>
+        <button class="filter-btn" data-filter="pengurus" onclick="setFilter('pengurus', this)">Pengurus Kelas</button>
+        <button class="filter-btn" data-filter="networking" onclick="setFilter('networking', this)">Networking</button>
+        <button class="filter-btn" data-filter="coding" onclick="setFilter('coding', this)">Coding / Dev</button>
+        <button class="filter-btn" data-filter="hardware" onclick="setFilter('hardware', this)">Hardware &amp; Desain</button>
+        <button class="filter-btn" data-filter="out" onclick="setFilter('out', this)">Non-Aktif / Out (2)</button>
+      </div>
+    </div>
+
+    <div class="members-container carousel-mode scroll-reveal" id="members-container"></div>
+  </section>
+
+  <!-- 4. STRUKTUR ORGANISASI, WALI KELAS & GURU PRODUKTIF TKJ -->
+  <section class="section-block" id="teachers">
+    <div class="section-header scroll-reveal">
+      <div class="section-title-glass">
+        <h2>Struktur Organisasi &amp; Guru Produktif TKJ</h2>
+        <p>Susunan pengurus inti kelas serta pembimbing selama menempuh pendidikan di TKJ</p>
+      </div>
+    </div>
+
+    <div class="org-chart scroll-reveal">
+      <div class="org-chart-header">
+        <div class="org-title">Struktur Pengurus Inti Kelas XII TKJ</div>
+      </div>
+      <div class="org-tier">
+        <div class="org-node top-node">
+          <div class="org-role">Wali Kelas XII TKJ</div>
+          <div class="org-person">Bapak/Ibu Wali Kelas, S.Kom.</div>
+        </div>
+      </div>
+      <div class="org-tier">
+        <div class="org-node">
+          <div class="org-role">Ketua Kelas</div>
+          <div class="org-person empty-slot">Belum ditentukan</div>
+        </div>
+        <div class="org-node">
+          <div class="org-role">Wakil Ketua Kelas</div>
+          <div class="org-person empty-slot">Belum ditentukan</div>
+        </div>
+      </div>
+      <div class="org-tier">
+        <div class="org-node">
+          <div class="org-role">Sekretaris</div>
+          <div class="org-person empty-slot">Belum ditentukan</div>
+        </div>
+        <div class="org-node">
+          <div class="org-role">Bendahara</div>
+          <div class="org-person empty-slot">Belum ditentukan</div>
+        </div>
+        <div class="org-node clickable" onclick="jumpToAbsen('15')">
+          <div class="org-role">Keamanan</div>
+          <div class="org-person empty-slot">Belum ditentukan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teachers-grid" id="teachers-grid"></div>
+  </section>
+
+  <!-- 5. JADWAL PELAJARAN & PIKET LAB -->
+  <section class="section-block" id="schedule">
+    <div class="section-header scroll-reveal">
+      <div class="section-title-glass">
+        <h2>Jadwal Kelas &amp; Piket Lab TKJ</h2>
+        <p>Otomatis menyorot jadwal pelajaran dan regu piket lab yang aktif hari ini</p>
+      </div>
+    </div>
+
+    <div class="today-banner scroll-reveal" id="today-banner">
+      <span class="today-pill" id="today-day-pill">📅 Hari Ini</span>
+      <span class="today-summary-text" id="today-summary-text">Memuat jadwal hari ini...</span>
+    </div>
+
+    <div class="schedule-tabs scroll-reveal">
+      <button class="filter-btn active" id="tab-mapel" onclick="switchSchedule('mapel')">📚 Jadwal Pelajaran</button>
+      <button class="filter-btn" id="tab-piket" onclick="switchSchedule('piket')">🧹 Jadwal Piket Lab &amp; Kelas</button>
+    </div>
+    <div class="schedule-grid" id="schedule-grid"></div>
+  </section>
+
+  <!-- 6. GALERI MOMEN & KENANGAN KELAS -->
+  <section class="section-block" id="moments">
+    <div class="section-header scroll-reveal">
+      <div class="section-title-glass">
+        <h2>Galeri Momen &amp; Kenangan XII TKJ</h2>
+        <p>Klik kartu momen untuk memperbesar foto dan membaca cerita lengkapnya</p>
+      </div>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <!-- MODAL LIGHTBOX UNTUK ZOOM FOTO MOMEN -->
+  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <div class="lightbox-img-box" id="lightbox-media"></div>
+      <div class="lightbox-details">
+        <div>
+          <div class="moment-date" id="lightbox-date">-</div>
+          <h3 id="lightbox-title">-</h3>
+          <p id="lightbox-desc">-</p>
+        </div>
+        <button class="close-lightbox" onclick="closeLightbox()">✕ Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KAPSUL KONTROL QUICK-ACTION KHUSUS HP -->
+  <div class="mobile-quick-dock" aria-label="Kontrol Cepat HP">
+    <button class="mq-btn" id="mq-theme-btn" onclick="toggleTheme()" title="Mode Gelap / Terang">🌙</button>
+    <button class="mq-btn" id="mq-auto-btn" onclick="toggleAutoPlay()" title="Putar Otomatis">▶</button>
+    <button class="mq-btn" id="mq-perf-btn" onclick="togglePerfMode()" title="Mode Performa 60fps">⚡</button>
+    <button class="mq-btn" onclick="randomStudent()" title="Acak Siswa">🎲</button>
+    <button class="mq-btn" onclick="quickSearchMobile()" title="Cari Siswa">🔍</button>
+    <button class="mq-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Kembali ke Atas">⬆</button>
+  </div>
+
+  <!-- 7. FLOATING DOCK LIQUID GLASS INTERAKTIF -->
+  <nav class="floating-dock" id="floating-dock">
+    <div class="dock-nav-group" id="dock-nav-group">
+      <div class="liquid-dock-lens" id="liquid-dock-lens"></div>
+      <a href="#showcase" class="dock-btn active" data-target="showcase">Profil</a>
+      <a href="#directory" class="dock-btn" data-target="directory">Anggota</a>
+      <a href="#teachers" class="dock-btn" data-target="teachers">Struktur</a>
+      <a href="#schedule" class="dock-btn" data-target="schedule">Jadwal</a>
+      <a href="#moments" class="dock-btn" data-target="moments">Momen</a>
+    </div>
+    <div class="dock-divider"></div>
+    <button class="dock-btn" id="auto-btn" onclick="toggleAutoPlay()" title="Putar Otomatis (Spasi)">▶ Auto</button>
+    <button class="dock-btn" id="perf-btn" onclick="togglePerfMode()" title="Mode Hemat Blur 60fps">⚡ Smooth</button>
+    <button class="dock-btn" id="theme-btn" onclick="toggleTheme()" title="Ganti Dark/Light Mode">🌙 Dark</button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. DATA LENGKAP 28 SISWA (photo = Foto Sekolah/Kartu, photoAlt = Foto Bebas)
+    // =========================================================================
+    const students = [
+      {
+        absen: "01",
+        fullName: "ABDUL WAFI SALIM",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Abdul Wafi Salim di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Abdul Wafi Salim di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen01&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas01&backgroundColor=transparent"
+      },
+      {
+        absen: "02",
+        fullName: "ADLAN SAJIDAN",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Adlan Sajidan di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Adlan Sajidan di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen02&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas02&backgroundColor=transparent"
+      },
+      {
+        absen: "03",
+        fullName: "ADRYAN ALFA RIZI",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Adryan Alfa Rizi di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Adryan Alfa Rizi di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen03&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas03&backgroundColor=transparent"
+      },
+      {
+        absen: "04",
+        fullName: "ALIEF BAGAS ALFIANSYAH",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Alief Bagas Alfiansyah di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Alief Bagas Alfiansyah di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen04&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas04&backgroundColor=transparent"
+      },
+      {
+        absen: "05",
+        fullName: "ALIF SURYO UTOMO",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Alif Suryo Utomo di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Alif Suryo Utomo di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen05&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas05&backgroundColor=transparent"
+      },
+      {
+        absen: "06",
+        fullName: "ANGGA RADITYA SURYADI",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Angga Raditya Suryadi di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Angga Raditya Suryadi di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen06&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas06&backgroundColor=transparent"
+      },
+      {
+        absen: "07",
+        fullName: "AZRAHAR AKBAR",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Azrahar Akbar di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Azrahar Akbar di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen07&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas07&backgroundColor=transparent"
+      },
+      {
+        absen: "08",
+        fullName: "BAYU REGI ALISTA",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Bayu Regi Alista di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Bayu Regi Alista di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen08&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas08&backgroundColor=transparent"
+      },
+      {
+        absen: "09",
+        fullName: "CHIESSA ADONIS",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Chiessa Adonis di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Chiessa Adonis di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen09&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas09&backgroundColor=transparent"
+      },
+      {
+        absen: "10",
+        fullName: "DAFA MUHAMMAD RISKI",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Dafa Muhammad Riski di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Dafa Muhammad Riski di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen10&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas10&backgroundColor=transparent"
+      },
+      {
+        absen: "11",
+        fullName: "DAFFA RIZQI ABILAH",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Daffa Rizqi Abilah di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Daffa Rizqi Abilah di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen11&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas11&backgroundColor=transparent"
+      },
+      {
+        absen: "12",
+        fullName: "FIQI FEBRIANSYAH PRATAMA",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Fiqi Febriansyah Pratama di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Fiqi Febriansyah Pratama di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen12&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas12&backgroundColor=transparent"
+      },
+      {
+        absen: "13",
+        fullName: "IBRAHIM MAULANA HASAN",
+        status: "out",
+        jabatan: "Tidak Aktif / Keluar",
+        spesialisasi: "Mantan Anggota TKJ",
+        kategori: ["out"],
+        coreMemory: "-",
+        futurePlan: "-",
+        quote: "-",
+        sosmed: {},
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen13&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas13&backgroundColor=transparent"
+      },
+      {
+        absen: "14",
+        fullName: "JIDAN DAFFA M",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Jidan Daffa M di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Jidan Daffa M di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen14&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas14&backgroundColor=transparent"
+      },
+      {
+        absen: "15",
+        fullName: "MOHAMMAD FATHAN",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking",
+        kategori: ["Networking", "IT Support"],
+        coreMemory: "Partner andalan kalau ada praktik jaringan atau troubleshooting di lab.",
+        futurePlan: "Kerja IT Support / System Administrator",
+        quote: "Kerja tim yang solid bikin troubleshooting jaringan serumit apa pun terasa ringan.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen15&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas15&backgroundColor=transparent"
+      },
+      {
+        absen: "16",
+        fullName: "MUHAMAD FAJAR RISAHONDUA",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Muhamad Fajar Risahondua di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Muhamad Fajar Risahondua di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen16&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas16&backgroundColor=transparent"
+      },
+      {
+        absen: "17",
+        fullName: "MUHAMAD HERSA KURNIAWAN",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Muhamad Hersa Kurniawan di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Muhamad Hersa Kurniawan di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen17&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas17&backgroundColor=transparent"
+      },
+      {
+        absen: "18",
+        fullName: "MUHAMMAD DWI LUTHFI",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Muhammad Dwi Luthfi di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Muhammad Dwi Luthfi di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen18&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas18&backgroundColor=transparent"
+      },
+      {
+        absen: "19",
+        fullName: "MUHAMMAD HILMI RAMADHAN",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Muhammad Hilmi Ramadhan di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Muhammad Hilmi Ramadhan di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen19&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas19&backgroundColor=transparent"
+      },
+      {
+        absen: "20",
+        fullName: "MUHAMMAD JAFAKUR KHAFI",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Muhammad Jafakur Khafi di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Muhammad Jafakur Khafi di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen20&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas20&backgroundColor=transparent"
+      },
+      {
+        absen: "21",
+        fullName: "RADHITYA SINAR RABBANI",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Radhitya Sinar Rabbani di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Radhitya Sinar Rabbani di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen21&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas21&backgroundColor=transparent"
+      },
+      {
+        absen: "22",
+        fullName: "RAFLY EKA PRATAMA",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Rafly Eka Pratama di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Rafly Eka Pratama di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen22&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas22&backgroundColor=transparent"
+      },
+      {
+        absen: "23",
+        fullName: "REYHAN RETSYA HADZAMI",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Fokus membahas spesifikasi dan chipset gadget",
+        kategori: ["gadget enthusiast"],
+        coreMemory: "gadget",
+        futurePlan: "kerja yang penting halal",
+        quote: "ayah ini arah nya ke mana'.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen23&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas23&backgroundColor=transparent"
+      },
+      {
+        absen: "24",
+        fullName: "REYHAN RIZKY PRATAMA",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Python, Web & AI Engineering",
+        kategori: ["Prompt engineer", "AI-native engineer"],
+        coreMemory: "Wibu Sejati.",
+        futurePlan: "Kerja Di Perusahaan",
+        quote: "hari ini capek, esok dibayar tuntas oleh hasil.",
+        sosmed: { instagram: "https://www.instagram.com/reyeeee__?gwpx=NnYzNm16cnNydzBw", tiktok: "https://vm.tiktok.com/ZS955rDwEYwME-nrHU0/" },
+        photo: "Hina1.png",
+        photoAlt: "Hina2.png"
+      },
+      {
+        absen: "25",
+        fullName: "SOPHIA TUR ROKHIMA",
+        status: "out",
+        jabatan: "Tidak Aktif / Keluar",
+        spesialisasi: "Mantan Anggota TKJ",
+        kategori: ["out"],
+        coreMemory: "-",
+        futurePlan: "-",
+        quote: "-",
+        sosmed: {},
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen25&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas25&backgroundColor=transparent"
+      },
+      {
+        absen: "26",
+        fullName: "SYADIN ACHMAD REYNANDA",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Syadin Achmad Reynanda di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Syadin Achmad Reynanda di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen26&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas26&backgroundColor=transparent"
+      },
+      {
+        absen: "27",
+        fullName: "SYAFIRA DEANISA FADILLAH",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Syafira Deanisa Fadillah di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Syafira Deanisa Fadillah di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen27&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas27&backgroundColor=transparent"
+      },
+      {
+        absen: "28",
+        fullName: "YOGI OKTARIADI HAMZAH",
+        status: "aktif",
+        jabatan: "Anggota Kelas",
+        spesialisasi: "Networking & TKJ",
+        kategori: ["networking"],
+        coreMemory: "Isi julukan / core memory Yogi Oktariadi Hamzah di sini.",
+        futurePlan: "Isi rencana setelah lulus di sini",
+        quote: "Isi kutipan / quote Yogi Oktariadi Hamzah di sini.",
+        sosmed: { instagram: "https://instagram.com/", tiktok: "https://tiktok.com/" },
+        photo: "https://api.dicebear.com/9.x/notionists/svg?seed=Absen28&backgroundColor=transparent",
+        photoAlt: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bebas28&backgroundColor=transparent"
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA WALI KELAS & GURU PRODUKTIF TKJ
+    // =========================================================================
+    const teachers = [
+      {
+        role: "Wali Kelas XII TKJ",
+        name: "Bapak/Ibu Wali Kelas, S.Kom.",
+        quote: "Tetap jaga kekompakan XII TKJ, siapkan diri menghadapi UKK, dan jadilah lulusan yang berakhlak serta kompeten.",
+        avatar: "https://api.dicebear.com/9.x/notionists/svg?seed=WaliKelas"
+      },
+      {
+        role: "Kepala Program / Guru Produktif TKJ",
+        name: "Bapak/Ibu Guru Jaringan, S.T.",
+        quote: "Ilmu jaringan dan server terus berkembang. Jangan berhenti ngoprek setelah lulus dari SMK Al-Hidayah Lestari.",
+        avatar: "https://api.dicebear.com/9.x/notionists/svg?seed=GuruTKJ1"
+      },
+      {
+        role: "Guru Administrasi Sistem & Keamanan Jaringan",
+        name: "Bapak/Ibu Guru SysAdmin, S.Kom.",
+        quote: "Teliti dalam konfigurasi, sabar dalam troubleshooting. Itulah kunci utama anak TKJ sejati.",
+        avatar: "https://api.dicebear.com/9.x/notionists/svg?seed=GuruTKJ2"
+      }
+    ];
+
+    // =========================================================================
+    // 3. DATA JADWAL PELAJARAN & PIKET LAB
+    // =========================================================================
+    const scheduleData = {
+      mapel: [
+        { day: "Senin", items: [["Upacara & Pembinaan", "07:00"], ["Administrasi Infrastruktur Jaringan", "08:00"], ["Bahasa Indonesia", "11:00"]] },
+        { day: "Selasa", items: [["Teknologi Layanan Jaringan (TLJ)", "07:00"], ["Matematika", "10:15"], ["Bahasa Inggris", "13:00"]] },
+        { day: "Rabu", items: [["Administrasi Sistem Jaringan (ASJ)", "07:00"], ["Keamanan Jaringan", "10:15"], ["PKK / Kewirausahaan", "13:00"]] },
+        { day: "Kamis", items: [["Praktikum Lab TKJ / Persiapan UKK", "07:00"], ["Pendidikan Agama Islam", "10:15"], ["PPKn", "13:00"]] },
+        { day: "Jumat", items: [["Dhuha & Literasi Pagi", "07:00"], ["Troubleshooting & Simulasi Server", "08:00"], ["Bimbingan Karir / BK", "10:30"]] }
+      ],
+      piket: [
+        { day: "Senin", items: [["Absen 01 - 05", "Piket Kelas"], ["Tim Jaringan 1", "Cek Router & PC Lab"]] },
+        { day: "Selasa", items: [["Absen 06 - 10", "Piket Kelas"], ["Tim Jaringan 2", "Rapikan Kabel UTP"]] },
+        { day: "Rabu", items: [["Absen 11 - 16", "Piket Kelas"], ["Tim Server", "Cek Kebersihan Rak Server"]] },
+        { day: "Kamis", items: [["Absen 17 - 21", "Piket Kelas"], ["Tim Hardware", "Matikan PC & AC Lab"]] },
+        { day: "Jumat", items: [["Absen 22 - 28", "Jumat Bersih"], ["Semua Pengurus", "Kontrol Akhir Lab TKJ"]] }
+      ]
+    };
+
+    // =========================================================================
+    // 4. DATA GALERI MOMEN & KENANGAN KELAS
+    // =========================================================================
+    const momentsData = [
+      {
+        date: "Praktikum Lab TKJ",
+        title: "Simulasi Routing & VLAN MikroTik",
+        desc: "Momen begadang di lab komputer demi ngejar topologi jaringan biar semua client bisa saling ping.",
+        image: "foto/momen1.jpg"
+      },
+      {
+        date: "Masa Prakerin / PKL",
+        title: "Pengalaman Kerja Lapangan IT",
+        desc: "Terjun langsung ke dunia industri IT, mulai dari tarik kabel fiber, instalasi server, sampai bantu user.",
+        image: "foto/momen2.jpg"
+      },
+      {
+        date: "Classmeeting & Kebersamaan",
+        title: "Solidaritas XII TKJ di Luar Lab",
+        desc: "Bukan cuma jago depan monitor, tapi tetap kompak waktu lomba antar kelas dan makan bareng.",
+        image: "foto/momen3.jpg"
+      },
+      {
+        date: "Menuju Kelulusan 2027/2028",
+        title: "Persiapan UKK & Buku Tahunan",
+        desc: "Langkah terakhir sebelum masing-masing mengejar impian kuliah, kerja, maupun wirausaha.",
+        image: "foto/momen4.jpg"
+      }
+    ];
+
+    // =========================================================================
+    // LOGIKA INTERAKTIF APLIKASI & DUAL PHOTO LOOP (1 -> 2 -> 1 -> 2 TIAP 3 DETIK)
+    // =========================================================================
+    let currentIndex = 0;
+    let currentPhotoMode = 1;
+    let currentFilter = "all";
+    let isGridMode = false;
+    let autoTimer = null;
+    let photoCycleTimer = null;
+    let scrollObserver = null;
+    let currentScheduleTab = "mapel";
+
+    const activeCount = students.filter(s => s.status !== "out").length;
+    document.getElementById("header-badge").textContent = `XII TKJ • ${students.length} SISWA (${activeCount} AKTIF)`;
+    document.getElementById("splash-sub-count").textContent = `Angkatan 2027 / 2028 • ${students.length} Siswa (${activeCount} Aktif)`;
+
+    function setPhotoMode(mode) {
+      currentPhotoMode = mode;
+      const portraitWrap = document.getElementById("portrait-wrap");
+      const pill1 = document.getElementById("pill-photo-1");
+      const pill2 = document.getElementById("pill-photo-2");
+      if (!portraitWrap || !pill1 || !pill2) return;
+
+      if (mode === 2) {
+        portraitWrap.classList.add("show-alt");
+        pill1.classList.remove("active");
+        pill2.classList.add("active");
+      } else {
+        portraitWrap.classList.remove("show-alt");
+        pill2.classList.remove("active");
+        pill1.classList.add("active");
+      }
+    }
+
+    function stopPhotoCycle() {
+      if (photoCycleTimer) {
+        clearTimeout(photoCycleTimer);
+        photoCycleTimer = null;
+      }
+    }
+
+    function startPhotoCycle(initialDelayMs = 3000) {
+      stopPhotoCycle();
+      // Selalu mulai dari Foto 1 (Sekolah)
+      setPhotoMode(1);
+
+      const loopStep = () => {
+        const nextMode = currentPhotoMode === 1 ? 2 : 1;
+        setPhotoMode(nextMode);
+        photoCycleTimer = setTimeout(loopStep, 3000);
+      };
+
+      photoCycleTimer = setTimeout(loopStep, initialDelayMs);
+    }
+
+    function manualPhotoSwitch(mode) {
+      stopPhotoCycle();
+      setPhotoMode(mode);
+      // Lanjutkan loop bolak-balik setelah 3 detik dari pilihan manual
+      photoCycleTimer = setTimeout(() => {
+        const loopStep = () => {
+          const nextMode = currentPhotoMode === 1 ? 2 : 1;
+          setPhotoMode(nextMode);
+          photoCycleTimer = setTimeout(loopStep, 3000);
+        };
+        loopStep();
+      }, 3000);
+    }
+
+    function getTodayDayName() {
+      const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      return days[new Date().getDay()];
+    }
+
+    function updateTodayBanner() {
+      const todayName = getTodayDayName();
+      const pill = document.getElementById("today-day-pill");
+      const summary = document.getElementById("today-summary-text");
+      if (!pill || !summary) return;
+
+      const foundMapel = scheduleData.mapel.find(d => d.day === todayName);
+      const foundPiket = scheduleData.piket.find(d => d.day === todayName);
+
+      if (foundMapel && foundPiket) {
+        pill.textContent = `📅 Hari Ini • ${todayName}`;
+        const mapelList = foundMapel.items.map(i => i[0]).join(", ");
+        const piketList = foundPiket.items.map(i => `${i[0]} (${i[1]})`).join(" • ");
+        summary.textContent = `Mapel: ${mapelList} — Piket: ${piketList}`;
+      } else {
+        pill.textContent = `📅 Hari Ini • ${todayName}`;
+        const seninMapel = scheduleData.mapel[0].items.map(i => i[0]).join(", ");
+        summary.textContent = `Akhir Pekan! Persiapan jadwal Senin: ${seninMapel}`;
+      }
+    }
+
+    function setupScrollReveal() {
+      if (!scrollObserver) {
+        scrollObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+            } else {
+              entry.target.classList.remove("in-view");
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: "0px 0px -30px 0px"
+        });
+      }
+
+      document.querySelectorAll(".scroll-reveal").forEach((el) => {
+        scrollObserver.observe(el);
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      const portrait = document.getElementById("portrait-wrap");
+      const nameLayer = document.getElementById("big-name-layer");
+      const overheadTitle = document.getElementById("overhead-game-title");
+      if (!portrait || !nameLayer || !overheadTitle) return;
+
+      const scrollY = window.scrollY;
+      if (scrollY < 560) {
+        const scale = Math.max(0.88, 1 - scrollY * 0.00022);
+        const shiftY = scrollY * 0.14;
+        portrait.style.transform = `translateY(${shiftY}px) scale(${scale})`;
+        nameLayer.style.transform = `translateY(${scrollY * 0.06}px)`;
+        overheadTitle.style.transform = `translateX(-50%) translateY(${scrollY * 0.09}px)`;
+      }
+    }, { passive: true });
+
+    window.addEventListener("load", () => {
+      const stage1 = document.getElementById("splash-stage-1");
+      const stage2 = document.getElementById("splash-stage-2");
+      const splash = document.getElementById("intro-splash");
+
+      setTimeout(() => {
+        if (stage1) {
+          stage1.classList.remove("active");
+          stage1.classList.add("exit");
+        }
+        if (stage2) {
+          stage2.classList.add("active");
+        }
+      }, 1450);
+
+      setTimeout(() => {
+        if (splash) splash.classList.add("hide");
+        setupScrollReveal();
+      }, 3050);
+
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+      initLiquidDock();
+
+      const hash = window.location.hash;
+      if (hash && hash.startsWith("#absen-")) {
+        const targetAbsen = hash.replace("#absen-", "");
+        const foundIdx = students.findIndex(s => s.absen === targetAbsen);
+        if (foundIdx !== -1) {
+          selectStudent(foundIdx, false, 6050);
+          return;
+        }
+      }
+      selectStudent(0, false, 6050);
+    });
+
+    function updateCountdown() {
+      const startSmk = new Date("2025-07-14T07:00:00").getTime();
+      const targetGrad = new Date("2028-05-05T08:00:00").getTime();
+      const now = Date.now();
+
+      const diff = Math.max(0, targetGrad - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(3, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+
+      const pct = Math.min(100, Math.max(0, Math.round(((now - startSmk) / (targetGrad - startSmk)) * 100)));
+      document.getElementById("smk-progress-text").textContent = `${pct}%`;
+      document.getElementById("smk-progress-fill").style.width = `${pct}%`;
+    }
+
+    function renderBigName(fullName, isOut) {
+      const layer = document.getElementById("big-name-layer");
+      const words = fullName.trim().split(/\s+/);
+      const firstWord = words[0];
+      const restWords = words.slice(1).join(" ");
+
+      layer.innerHTML = `
+        <div class="name-row">
+          <div class="glass-word-pill ${isOut ? 'is-out' : ''}">
+            <span class="word-accent">${firstWord}</span>
+            ${restWords ? `<span class="word-main">${restWords}</span>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateDynamicIsland(student) {
+      const islandText = document.getElementById("island-text");
+      const islandCounter = document.getElementById("island-counter");
+      const pulse = document.getElementById("island-pulse");
+      const isOut = student.status === "out";
+
+      if (islandText) {
+        islandText.textContent = isOut
+          ? `Absen ${student.absen} (OUT) • ${student.fullName}`
+          : `Absen ${student.absen} • ${student.fullName}`;
+      }
+      if (islandCounter) {
+        islandCounter.textContent = `${currentIndex + 1}/${students.length}`;
+      }
+      if (pulse) {
+        pulse.classList.toggle("auto-on", Boolean(autoTimer));
+        pulse.classList.toggle("out-dot", isOut && !autoTimer);
+      }
+    }
+
+    function selectStudent(index, updateHash = true, altDelayMs = 3000) {
+      const stage = document.getElementById("hero-stage");
+      stage.classList.add("slide-out-left");
+
+      // Hentikan loop foto sebelumnya & reset langsung ke Foto 1 (Sekolah)
+      stopPhotoCycle();
+
+      setTimeout(() => {
+        currentIndex = index;
+        const s = students[currentIndex];
+        const isOut = s.status === "out";
+
+        if (updateHash) {
+          history.replaceState(null, "", `#absen-${s.absen}`);
+        }
+
+        renderBigName(s.fullName, isOut);
+        updateDynamicIsland(s);
+
+        const portraitWrap = document.getElementById("portrait-wrap");
+        portraitWrap.classList.toggle("is-out", isOut);
+
+        const img1 = document.getElementById("hero-photo-1");
+        const img2 = document.getElementById("hero-photo-2");
+        img1.src = s.photo;
+        img2.src = s.photoAlt || s.photo;
+        img2.onerror = () => { img2.src = s.photo; };
+
+        // Mulai ulang siklus loop 1 -> 2 -> 1 -> 2 dari awal (Foto 1)
+        startPhotoCycle(altDelayMs);
+
+        const absenBadge = document.getElementById("absen-display");
+        const pointerEl = document.getElementById("game-title-pointer");
+        absenBadge.textContent = isOut ? `NO. ${s.absen} • OUT` : `NO. ${s.absen}`;
+        absenBadge.classList.toggle("out-badge", isOut);
+        pointerEl.classList.toggle("out-pointer", isOut);
+        document.getElementById("role-display").textContent = `${s.jabatan} • ${s.spesialisasi}`;
+
+        document.getElementById("core-memory-display").textContent = s.coreMemory;
+        document.getElementById("future-plan-display").textContent = s.futurePlan;
+
+        const statusCard = document.getElementById("class-status-card");
+        const statusVal = document.getElementById("status-val");
+        statusCard.classList.toggle("is-out", isOut);
+        statusVal.textContent = isOut ? "Tidak Aktif / Keluar Sekolah" : "Siswa Aktif • XII TKJ";
+
+        const sosmedEl = document.getElementById("social-links");
+        const labels = { instagram: "Instagram", tiktok: "TikTok" };
+        const entries = Object.entries(s.sosmed || {});
+        sosmedEl.innerHTML = entries.length > 0
+          ? entries.map(([key, url]) =>
+              `<a href="${url}" target="_blank" rel="noopener" class="social-btn">${labels[key] || key} ↗</a>`
+            ).join("")
+          : "";
+
+        document.getElementById("quote-avatar").src = s.photo;
+        document.getElementById("quote-text").textContent = `"${s.quote}"`;
+        document.getElementById("quote-author").textContent = `${s.fullName} — ${s.jabatan}`;
+        document.getElementById("quote-tags").innerHTML = `
+          <span class="q-tag">${isOut ? '🚪 Status: Keluar dari Sekolah' : `💻 ${s.spesialisasi}`}</span>
+          <span class="q-tag">${isOut ? '📋 Arsip Absen Kelas' : `🎯 Target: ${s.futurePlan}`}</span>
+        `;
+
+        applyFilters();
+        stage.classList.remove("slide-out-left");
+      }, 220);
+    }
+
+    function randomStudent() {
+      if (students.length <= 1) return;
+      let nextIdx = currentIndex;
+      while (nextIdx === currentIndex) {
+        nextIdx = Math.floor(Math.random() * students.length);
+      }
+      selectStudent(nextIdx);
+    }
+
+    function jumpToAbsen(absenCode) {
+      const idx = students.findIndex(s => s.absen === absenCode);
+      if (idx !== -1) {
+        selectStudent(idx);
+        document.getElementById("showcase").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function nextStudent() {
+      selectStudent((currentIndex + 1) % students.length);
+    }
+
+    function prevStudent() {
+      selectStudent((currentIndex - 1 + students.length) % students.length);
+    }
+
+    function handleStageClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      if (clickX < rect.width / 2) {
+        prevStudent();
+      } else {
+        nextStudent();
+      }
+    }
+
+    let touchStartX = 0;
+    const heroStage = document.getElementById("hero-stage");
+
+    heroStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    heroStage.addEventListener("touchend", (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) nextStudent();
+        else prevStudent();
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // INTERACTIVE SLIDING LIQUID GLASS DOCK
+    // =========================================================================
+    function initLiquidDock() {
+      const navGroup = document.getElementById("dock-nav-group");
+      const lens = document.getElementById("liquid-dock-lens");
+      const navItems = Array.from(navGroup.querySelectorAll(".dock-btn"));
+      let isDraggingDock = false;
+      let dragMoved = false;
+      let startDragX = 0;
+
+      function moveLensToItem(item, instant = false) {
+        if (!item) return;
+        navItems.forEach(btn => btn.classList.remove("active"));
+        item.classList.add("active");
+
+        if (instant) lens.classList.add("dragging");
+        else lens.classList.remove("dragging");
+
+        lens.style.width = `${item.offsetWidth}px`;
+        lens.style.transform = `translateX(${item.offsetLeft}px) scale(1)`;
+      }
+
+      moveLensToItem(navItems[0], true);
+      window.addEventListener("resize", () => {
+        const activeBtn = navGroup.querySelector(".dock-btn.active") || navItems[0];
+        moveLensToItem(activeBtn, true);
+      });
+
+      navItems.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          if (dragMoved) {
+            e.preventDefault();
+            return;
+          }
+          moveLensToItem(btn, false);
+        });
+      });
+
+      function handleDockDragMove(clientX) {
+        if (!isDraggingDock) return;
+        if (Math.abs(clientX - startDragX) > 4) {
+          dragMoved = true;
+        }
+        const groupRect = navGroup.getBoundingClientRect();
+        const relX = clientX - groupRect.left;
+
+        let closestItem = navItems[0];
+        let minDist = Infinity;
+        navItems.forEach(item => {
+          const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+          const dist = Math.abs(relX - itemCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closestItem = item;
+          }
+        });
+
+        const clampedLeft = Math.max(0, Math.min(groupRect.width - closestItem.offsetWidth, relX - closestItem.offsetWidth / 2));
+        lens.classList.add("dragging");
+        lens.style.width = `${closestItem.offsetWidth}px`;
+        lens.style.transform = `translateX(${clampedLeft}px) scale(1.08)`;
+
+        navItems.forEach(btn => btn.classList.remove("active"));
+        closestItem.classList.add("active");
+      }
+
+      function handleDockDragEnd() {
+        if (!isDraggingDock) return;
+        isDraggingDock = false;
+        const activeBtn = navGroup.querySelector(".dock-btn.active");
+        if (activeBtn) {
+          moveLensToItem(activeBtn, false);
+          if (dragMoved) {
+            const targetId = activeBtn.getAttribute("data-target");
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+        setTimeout(() => { dragMoved = false; }, 60);
+      }
+
+      navGroup.addEventListener("mousedown", (e) => {
+        isDraggingDock = true;
+        dragMoved = false;
+        startDragX = e.clientX;
+        handleDockDragMove(e.clientX);
+      });
+      window.addEventListener("mousemove", (e) => handleDockDragMove(e.clientX));
+      window.addEventListener("mouseup", handleDockDragEnd);
+
+      navGroup.addEventListener("touchstart", (e) => {
+        isDraggingDock = true;
+        dragMoved = false;
+        startDragX = e.touches[0].clientX;
+        handleDockDragMove(e.touches[0].clientX);
+      }, { passive: true });
+
+      navGroup.addEventListener("touchmove", (e) => {
+        if (!isDraggingDock) return;
+        e.preventDefault();
+        handleDockDragMove(e.touches[0].clientX);
+      }, { passive: false });
+
+      navGroup.addEventListener("touchend", handleDockDragEnd);
+      navGroup.addEventListener("touchcancel", handleDockDragEnd);
+
+      window.addEventListener("scroll", () => {
+        if (isDraggingDock) return;
+        const scrollPos = window.scrollY + 260;
+        let currentSection = navItems[0];
+        navItems.forEach(btn => {
+          const sec = document.getElementById(btn.getAttribute("data-target"));
+          if (sec && sec.offsetTop <= scrollPos) {
+            currentSection = btn;
+          }
+        });
+        if (!currentSection.classList.contains("active")) {
+          moveLensToItem(currentSection, false);
+        }
+      }, { passive: true });
+    }
+
+    function launchConfetti(x, y) {
+      const colors = ["#2563eb", "#10b981", "#f59e0b", "#60a5fa", "#ec4899"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.setProperty("--dx", `${(Math.random() - 0.5) * 140}px`);
+        el.style.setProperty("--dy", `${(Math.random() - 0.8) * 140}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      }
+    }
+
+    function copyProfileLink(e) {
+      const s = students[currentIndex];
+      const baseUrl = window.location.href.split("#")[0];
+      const shareUrl = `${baseUrl}#absen-${s.absen}`;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        const btn = document.getElementById("share-btn");
+        const rect = btn.getBoundingClientRect();
+        launchConfetti(rect.left + rect.width / 2, rect.top);
+        btn.textContent = "✓ Tersalin!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "🔗 Salin Link";
+          btn.classList.remove("copied");
+        }, 2000);
+      });
+    }
+
+    function setFilter(filter, btnEl) {
+      currentFilter = filter;
+      document.querySelectorAll("#filter-group .filter-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById("search-input").value.toLowerCase().trim();
+      const container = document.getElementById("members-container");
+
+      const filtered = students
+        .map((s, originalIdx) => ({ ...s, originalIdx }))
+        .filter(s => {
+          const matchFilter = currentFilter === "all" || (s.kategori && s.kategori.some(k => k.trim().toLowerCase().includes(currentFilter)));
+          const fullName = `${s.fullName} ${s.absen} ${s.spesialisasi} ${s.jabatan}`.toLowerCase();
+          const matchQuery = fullName.includes(query);
+          return matchFilter && matchQuery;
+        });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); padding:16px;">Tidak ada siswa yang cocok dengan pencarian.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((s, idx) => {
+        const isOut = s.status === "out";
+        return `
+          <div class="member-card scroll-reveal ${isOut ? 'out-card' : ''} ${s.originalIdx === currentIndex ? 'active' : ''}" style="transition-delay: ${(idx % 8) * 55}ms" onclick="selectStudent(${s.originalIdx}); document.getElementById('showcase').scrollIntoView({behavior:'smooth'});">
+            <img src="${s.photo}" alt="${s.fullName}" />
+            <div class="card-num">#${s.absen} • ${isOut ? 'Keluar / Out' : s.jabatan}</div>
+            <div class="card-name">${s.fullName}</div>
+            <div class="card-spec">${s.spesialisasi}</div>
+          </div>
+        `;
+      }).join("");
+
+      setupScrollReveal();
+    }
+
+    function toggleViewMode() {
+      isGridMode = !isGridMode;
+      const container = document.getElementById("members-container");
+      const btn = document.getElementById("view-toggle-btn");
+      if (isGridMode) {
+        container.classList.remove("carousel-mode");
+        container.classList.add("grid-mode");
+        btn.textContent = "↔ Tampilan Geser";
+      } else {
+        container.classList.remove("grid-mode");
+        container.classList.add("carousel-mode");
+        btn.textContent = "⊞ Tampilan Grid Semua";
+      }
+      setupScrollReveal();
+    }
+
+    function renderTeachers() {
+      document.getElementById("teachers-grid").innerHTML = teachers.map((t, idx) => `
+        <div class="teacher-card scroll-reveal" style="transition-delay: ${idx * 100}ms">
+          <img src="${t.avatar}" alt="${t.name}" />
+          <div>
+            <span class="teacher-badge">${t.role}</span>
+            <h4>${t.name}</h4>
+            <p>"${t.quote}"</p>
+          </div>
+        </div>
+      `).join("");
+      setupScrollReveal();
+    }
+
+    function switchSchedule(type) {
+      currentScheduleTab = type;
+      const todayName = getTodayDayName();
+      document.getElementById("tab-mapel").classList.toggle("active", type === "mapel");
+      document.getElementById("tab-piket").classList.toggle("active", type === "piket");
+
+      document.getElementById("schedule-grid").innerHTML = scheduleData[type].map((d, idx) => {
+        const isToday = d.day === todayName;
+        return `
+          <div class="day-card scroll-reveal ${isToday ? 'today-active' : ''}" style="transition-delay: ${idx * 80}ms">
+            <div class="day-card-head">
+              <h4>${d.day}</h4>
+              ${isToday ? '<span class="today-tag">Hari Ini</span>' : ''}
+            </div>
+            <ul>
+              ${d.items.map(([kiri, kanan]) => `<li><strong>${kiri}</strong><span>${kanan}</span></li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+      setupScrollReveal();
+    }
+
+    function renderMoments() {
+      document.getElementById("gallery-grid").innerHTML = momentsData.map((m, idx) => `
+        <div class="moment-card scroll-reveal" style="transition-delay: ${idx * 90}ms" onclick="openLightbox(${idx})">
+          <div class="moment-media">
+            <img src="${m.image}" alt="${m.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="moment-fallback" style="display:none;">${m.title}</div>
+            <span class="zoom-badge">🔍 Perbesar</span>
+          </div>
+          <div class="moment-body">
+            <div class="moment-date">${m.date}</div>
+            <h4>${m.title}</h4>
+            <p>${m.desc}</p>
+          </div>
+        </div>
+      `).join("");
+      setupScrollReveal();
+    }
+
+    function openLightbox(idx) {
+      const m = momentsData[idx];
+      const mediaBox = document.getElementById("lightbox-media");
+      mediaBox.innerHTML = `
+        <img src="${m.image}" alt="${m.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="lightbox-fallback" style="display:none;">${m.title}</div>
+      `;
+      document.getElementById("lightbox-date").textContent = m.date;
+      document.getElementById("lightbox-title").textContent = m.title;
+      document.getElementById("lightbox-desc").textContent = m.desc;
+      document.getElementById("lightbox-modal").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox-modal").classList.remove("open");
+    }
+
+    function quickSearchMobile() {
+      const searchBox = document.getElementById("search-input");
+      searchBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => searchBox.focus(), 400);
+    }
+
+    function toggleAutoPlay() {
+      const btn = document.getElementById("auto-btn");
+      const mqBtn = document.getElementById("mq-auto-btn");
+      const pulse = document.getElementById("island-pulse");
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        if (btn) { btn.textContent = "▶ Auto"; btn.classList.remove("control-active"); }
+        if (mqBtn) { mqBtn.textContent = "▶"; mqBtn.classList.remove("active"); }
+        if (pulse) {
+          pulse.classList.remove("auto-on");
+          pulse.classList.toggle("out-dot", students[currentIndex].status === "out");
+        }
+      } else {
+        autoTimer = setInterval(nextStudent, 6500);
+        if (btn) { btn.textContent = "⏸ Stop"; btn.classList.add("control-active"); }
+        if (mqBtn) { mqBtn.textContent = "⏸"; mqBtn.classList.add("active"); }
+        if (pulse) {
+          pulse.classList.remove("out-dot");
+          pulse.classList.add("auto-on");
+        }
+      }
+    }
+
+    function togglePerfMode() {
+      const html = document.documentElement;
+      const btn = document.getElementById("perf-btn");
+      const mqBtn = document.getElementById("mq-perf-btn");
+      const isLite = html.getAttribute("data-perf") === "lite";
+      if (isLite) {
+        html.removeAttribute("data-perf");
+        if (btn) btn.classList.remove("control-active");
+        if (mqBtn) mqBtn.classList.remove("active");
+      } else {
+        html.setAttribute("data-perf", "lite");
+        if (btn) btn.classList.add("control-active");
+        if (mqBtn) mqBtn.classList.add("active");
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById("theme-btn");
+      const mqBtn = document.getElementById("mq-theme-btn");
+      const nextTheme = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", nextTheme);
+      if (btn) btn.textContent = nextTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+      if (mqBtn) mqBtn.textContent = nextTheme === "dark" ? "☀️" : "🌙";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+      if (document.activeElement.tagName === "INPUT") return;
+      if (e.key === "ArrowRight") nextStudent();
+      if (e.key === "ArrowLeft") prevStudent();
+      if (e.key === "r" || e.key === "R") randomStudent();
+      if (e.code === "Space") {
+        e.preventDefault();
+        toggleAutoPlay();
+      }
+    });
+
+    updateTodayBanner();
+    renderTeachers();
+    switchSchedule("mapel");
+    renderMoments();
+    setupScrollReveal();
+  </script>
+</body>
+</html>
