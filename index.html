@@ -2045,21 +2045,26 @@
 </head>
 <body>
 
-  <!-- 1. LAYAR INTRO PEMBUKA BERURUTAN (SMK AL-HIDAYAH LESTARI -> XII TKJ) -->
+  <!-- 1. LAYAR INTRO PEMBUKA BERURUTAN (3 TAHAP) -->
   <div id="intro-splash">
     <div class="splash-glow-ring"></div>
 
-    <!-- Tahap 1: Nama Sekolah -->
+    <!-- Tahap 1: Kelas & Jurusan -->
     <div class="splash-stage active" id="splash-stage-1">
+      <div class="splash-outline">XII TKJ</div>
+      <div class="splash-solid">TEKNIK KOMPUTER &amp; JARINGAN</div>
+      <div class="splash-sub" id="splash-sub-count">Angkatan 2027 / 2028 • 28 Siswa</div>
+    </div>
+
+    <!-- Tahap 2: Nama Sekolah -->
+    <div class="splash-stage" id="splash-stage-2">
       <div class="splash-kicker">Portal &amp; Yearbook Resmi</div>
       <div class="splash-school-main">SMK AL-HIDAYAH LESTARI</div>
     </div>
 
-    <!-- Tahap 2: Jurusan & Kelas -->
-    <div class="splash-stage" id="splash-stage-2">
-      <div class="splash-outline">XII TKJ</div>
-      <div class="splash-solid">TEKNIK KOMPUTER &amp; JARINGAN</div>
-      <div class="splash-sub" id="splash-sub-count">Angkatan 2027 / 2028 • 28 Siswa</div>
+    <!-- Tahap 3: Sambutan -->
+    <div class="splash-stage" id="splash-stage-3">
+      <div class="splash-school-main">SELAMAT DATANG</div>
     </div>
   </div>
 
@@ -2949,22 +2954,26 @@
     window.addEventListener("load", () => {
       const stage1 = document.getElementById("splash-stage-1");
       const stage2 = document.getElementById("splash-stage-2");
+      const stage3 = document.getElementById("splash-stage-3");
       const splash = document.getElementById("intro-splash");
 
+      // Tahap 1 tampil 3 detik -> Pindah ke Tahap 2 pada detik ke-3 (3000 ms)
       setTimeout(() => {
-        if (stage1) {
-          stage1.classList.remove("active");
-          stage1.classList.add("exit");
-        }
-        if (stage2) {
-          stage2.classList.add("active");
-        }
-      }, 1450);
+        if (stage1) { stage1.classList.remove("active"); stage1.classList.add("exit"); }
+        if (stage2) { stage2.classList.add("active"); }
+      }, 3000);
 
+      // Tahap 2 tampil 3 detik -> Pindah ke Tahap 3 ("Selamat Datang") pada detik ke-6 (6000 ms)
+      setTimeout(() => {
+        if (stage2) { stage2.classList.remove("active"); stage2.classList.add("exit"); }
+        if (stage3) { stage3.classList.add("active"); }
+      }, 6000);
+
+      // Tahap 3 tampil 3 detik -> Tutup layar intro pada detik ke-9 (9000 ms)
       setTimeout(() => {
         if (splash) splash.classList.add("hide");
         setupScrollReveal();
-      }, 3050);
+      }, 9000);
 
       updateCountdown();
       setInterval(updateCountdown, 60000);
@@ -2975,11 +2984,11 @@
         const targetAbsen = hash.replace("#absen-", "");
         const foundIdx = students.findIndex(s => s.absen === targetAbsen);
         if (foundIdx !== -1) {
-          selectStudent(foundIdx, false, 6050);
+          selectStudent(foundIdx, false, 12000);
           return;
         }
       }
-      selectStudent(0, false, 6050);
+      selectStudent(0, false, 12000);
     });
 
     function updateCountdown() {
